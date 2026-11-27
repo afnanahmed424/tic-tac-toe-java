@@ -1,51 +1,50 @@
 import java.util.Scanner;
 
 public class Game {
-    private Player player1;
-    private Player player2;
-    private Board board;
+    Player p1;
+    Player p2;
+    Board board = new Board();
 
-    public Game(Player player1, Player player2) {
-        this.player1 = player1;
-        this.player2 = player2;
-        this.board = new Board();
+    Game(Player p1, Player p2) {
+        this.p1 = p1;
+        this.p2 = p2;
     }
 
-    public void start() {
+    void start() {
         Scanner sc = new Scanner(System.in);
-        Player current = player1;
+        Player cur = p1;
 
         while (true) {
-            board.printBoard();
-            System.out.print(current.getName() + " (" + current.getMark() + "), enter position 1-9: ");
-            int position = sc.nextInt();
+            board.print();
+            System.out.print(cur.name + " (" + cur.mark + "), enter position 1-9: ");
+            int pos = sc.nextInt();
 
-            if (position < 1 || position > 9) {
+            if (pos < 1 || pos > 9) {
                 System.out.println("Position must be between 1 and 9.");
                 continue;
             }
 
-            if (!board.placeMark(position, current.getMark())) {
+            if (!board.place(pos, cur.mark)) {
                 System.out.println("That place is already filled.");
                 continue;
             }
 
-            if (board.checkWinner(current.getMark())) {
-                board.printBoard();
-                System.out.println(current.getName() + " wins!");
+            if (board.win(cur.mark)) {
+                board.print();
+                System.out.println(cur.name + " wins!");
                 break;
             }
 
-            if (board.isFull()) {
-                board.printBoard();
+            if (board.full()) {
+                board.print();
                 System.out.println("Game draw.");
                 break;
             }
 
-            if (current == player1) {
-                current = player2;
+            if (cur == p1) {
+                cur = p2;
             } else {
-                current = player1;
+                cur = p1;
             }
         }
         sc.close();

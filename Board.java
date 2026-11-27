@@ -1,8 +1,7 @@
 public class Board {
-    private char[][] grid;
+    char[][] grid = new char[3][3];
 
-    public Board() {
-        grid = new char[3][3];
+    Board() {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 grid[i][j] = ' ';
@@ -10,7 +9,7 @@ public class Board {
         }
     }
 
-    public void printBoard() {
+    void print() {
         System.out.println();
         for (int i = 0; i < 3; i++) {
             System.out.println(" " + grid[i][0] + " | " + grid[i][1] + " | " + grid[i][2]);
@@ -21,17 +20,17 @@ public class Board {
         System.out.println();
     }
 
-    public boolean placeMark(int position, char mark) {
-        int row = (position - 1) / 3;
-        int col = (position - 1) % 3;
-        if (grid[row][col] != ' ') {
+    boolean place(int pos, char m) {
+        int r = (pos - 1) / 3;
+        int c = (pos - 1) % 3;
+        if (grid[r][c] != ' ') {
             return false;
         }
-        grid[row][col] = mark;
+        grid[r][c] = m;
         return true;
     }
 
-    public boolean isFull() {
+    boolean full() {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 if (grid[i][j] == ' ') {
@@ -42,19 +41,19 @@ public class Board {
         return true;
     }
 
-    public boolean checkWinner(char mark) {
+    boolean win(char m) {
         for (int i = 0; i < 3; i++) {
-            if (grid[i][0] == mark && grid[i][1] == mark && grid[i][2] == mark) {
+            if (grid[i][0] == m && grid[i][1] == m && grid[i][2] == m) {
                 return true;
             }
-            if (grid[0][i] == mark && grid[1][i] == mark && grid[2][i] == mark) {
+            if (grid[0][i] == m && grid[1][i] == m && grid[2][i] == m) {
                 return true;
             }
         }
-        if (grid[0][0] == mark && grid[1][1] == mark && grid[2][2] == mark) {
+        if (grid[0][0] == m && grid[1][1] == m && grid[2][2] == m) {
             return true;
         }
-        if (grid[0][2] == mark && grid[1][1] == mark && grid[2][0] == mark) {
+        if (grid[0][2] == m && grid[1][1] == m && grid[2][0] == m) {
             return true;
         }
         return false;
