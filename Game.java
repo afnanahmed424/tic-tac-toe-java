@@ -18,6 +18,9 @@ public class Game {
             board.print();
             System.out.print(cur.name + " (" + cur.mark + "), enter position 1-9: ");
             if (!sc.hasNextInt()) {
+                if (!sc.hasNext()) {
+                    break;
+                }
                 System.out.println("Please enter a number between 1 and 9.");
                 sc.next();
                 continue;
